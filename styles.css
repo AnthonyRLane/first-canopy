@@ -100,3 +100,9 @@ body.saved-open .plans-dialog[open]{position:relative;inset:auto;display:block;b
 @media(prefers-reduced-motion:no-preference){.rental-flow:not([hidden]){animation:panel-enter .22s ease-out}@keyframes panel-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
 
 .rental-flow h2:focus,.saved-open .dialog-heading h2:focus{outline:none}.rental-custom-context{font-size:14px;line-height:1.6;padding:14px 16px;border-left:3px solid var(--gold);background:#f6f0de;color:var(--green);margin:20px 0}.rental-custom-context[hidden]{display:none}
+
+/* iOS date controls have an intrinsic minimum width; keep the native picker
+   while allowing the input and its shadow value to shrink with the form. */
+.field input[type="date"]{display:block;width:100%;min-width:0;max-width:100%;min-inline-size:0;max-inline-size:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+.field input[type="date"]::-webkit-date-and-time-value{min-height:1.5em;text-align:left}
+.field input[type="date"]::-webkit-datetime-edit{min-width:0;padding:0}
