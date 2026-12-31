@@ -112,3 +112,15 @@ body.saved-open .plans-dialog[open]{position:relative;inset:auto;display:block;b
 .studio-bottom #mobile-total .estimate-qualifier{display:block;font:500 10px/1.35 var(--sans);letter-spacing:0;white-space:normal;max-width:180px;margin-top:3px}
 
 .estimate-title>div{min-width:0;flex:1}.estimate-title>strong{max-width:52%;text-align:right}.estimate-title .estimate-qualifier,.saved-rental-price small{display:block;font:500 12px/1.4 var(--sans);letter-spacing:0;white-space:normal;margin-top:5px}
+
+/* Equipment-first Build: choices first, then the existing live event scene. */
+.build-preview-heading{display:none}
+.studio-open .mobile-panel>.studio{margin:32px -24px 0;border-top:1px solid #d3ddc5;background:#edf1e2;border-radius:22px 22px 0 0;overflow:hidden}
+.studio-open .build-preview-heading{display:block;padding:25px 24px 5px}
+.studio-open .build-preview-heading .eyebrow{font-size:11px;margin:0 0 9px}
+.studio-open .build-preview-heading h2{font:750 29px/1.12 var(--display);letter-spacing:-.035em;margin:0 0 10px;color:var(--green)}
+.studio-open .build-preview-heading>p:last-child{font-size:14px;line-height:1.6;color:#65765c;max-width:34em;margin:0}
+.studio-open #builder[data-mobile-tab="estimate"] .mobile-panel>.studio{display:none}
+.studio-open .mobile-panel>.studio .scene-caption{background:#e4ebd6}
+@media(max-width:600px){.studio-open .mobile-panel>.studio{margin-left:-22px;margin-right:-22px}.studio-open .build-preview-heading{padding-left:22px;padding-right:22px}}
+@media(max-width:370px){.studio-open .mobile-panel>.studio{margin-left:-18px;margin-right:-18px}.studio-open .build-preview-heading{padding-left:18px;padding-right:18px}.studio-open .build-preview-heading h2{font-size:26px}}

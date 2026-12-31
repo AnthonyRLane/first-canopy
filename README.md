@@ -35,3 +35,5 @@ The build produces `dist/`. GitHub Actions verifies and publishes that directory
 - `assets/`: site branding and collection photography.
 
 The event scene is illustrative, not an engineered floor plan. Supplier imagery shows the product collection, not completed First Canopy installations.
+
+In Build, rental equipment selections come first. The same live scene follows the options as the completed-plan preview; Estimate and rental details keep the preview hidden. Returning to Explore restores the scene to the landing page without resetting selections.
