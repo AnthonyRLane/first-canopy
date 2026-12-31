@@ -49,3 +49,9 @@ The customer PWA does not precache the partner pages or private API data. Partne
 ### Password-only sign-in
 
 The public login asks only for a password. `backend/functions/partner-login` routes it server-side through Supabase Auth and verifies the resulting owner membership; it does not store or bundle passwords. Deploy migration `002_partner_password_login_guard.sql` and the `partner-login` Edge Function before publishing the single-field UI. This login function accepts unauthenticated sign-in requests (`verify_jwt=false`) but verifies the supplied password itself; its server-only rate-limit RPC is not callable by anonymous or signed-in clients. Existing Supabase sessions and owner attribution remain unchanged.
+
+### Decisions and thread asset libraries
+
+Migrations `003_partner_votes_and_asset_labels.sql` and `004_partner_decision_choice_alias.sql` add owner-attributed votes and short lifecycle labels. Both owners can see each preference, change or clear only their own vote, and discuss disagreements. Votes never place an order or complete a task automatically. New topics can include optional one-choice-per-line decision options.
+
+Attachments from a topic's events are collected into its Files & assets library. Images open in-page; private PDFs render with a locally bundled PDF.js 6.5.438 legacy browser build (Apache-2.0 license in `assets/partner`). The viewer has page controls and native share/save support. Documents and object URLs remain in page memory only and are cleared at logout. Neither the partner runtime nor its PDF renderer is precached by the customer PWA. Private originals and print files stay in Supabase Storage, not this repository.
