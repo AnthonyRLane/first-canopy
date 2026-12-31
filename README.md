@@ -45,3 +45,7 @@ In Build, rental equipment selections come first. The same live scene follows th
 `backend/migrations/001_partner_inbox.sql` is the schema migration. Private seed decisions, price research, credentials and provisioning artifacts are deliberately not included in this public repository. Apply the migration and provision owner memberships before publishing the Login link. `owner-config.js` accepts only a project URL and public publishable key, never an admin key or password.
 
 The customer PWA does not precache the partner pages or private API data. Partner conversations require a connection. Draft comments stay in the current page while a failed post can be retried; they are not represented as delivered offline.
+
+### Password-only sign-in
+
+The public login asks only for a password. `backend/functions/partner-login` routes it server-side through Supabase Auth and verifies the resulting owner membership; it does not store or bundle passwords. Deploy migration `002_partner_password_login_guard.sql` and the `partner-login` Edge Function before publishing the single-field UI. This login function accepts unauthenticated sign-in requests (`verify_jwt=false`) but verifies the supplied password itself; its server-only rate-limit RPC is not callable by anonymous or signed-in clients. Existing Supabase sessions and owner attribution remain unchanged.
