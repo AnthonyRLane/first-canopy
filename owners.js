@@ -70,4 +70,7 @@ $('#topic-form').addEventListener('submit',async e=>{e.preventDefault();busy($('
 window.addEventListener('popstate',()=>{if(!me)return;const id=new URLSearchParams(location.search).get('topic');if(id)openTopic(id,{push:false}).catch(e=>toast(errorText(e)));else backInbox(false)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});window.addEventListener('online',refresh);window.addEventListener('offline',()=>$('#sync-status').textContent='Offline · drafts stay here until you reconnect');setInterval(()=>{if(!document.hidden&&!posting)refresh()},15000);
 $('#connection-note').textContent=api.configured?'Use your unique password to open your partner workspace.':'The partner workspace is being connected. The customer website is available as usual.';
-if(api.session)enter().catch(e=>{api.store(null);loggedOut();$('#login-error').textContent=e.message});
+async function restoreSession(){if(api.session&&!me)try{await enter()}catch(e){if(!api.session)loggedOut();$('#login-error').textContent=e.message}}
+window.addEventListener('storage',e=>{if(e.key!=='first-canopy-owner-session-v1')return;if(!e.newValue){api.epoch++;api.store(null);loggedOut()}else{try{api.session=JSON.parse(e.newValue);if(me&&me.id!==api.session.user.id){loggedOut();restoreSession()}}catch{}}});
+window.addEventListener('online',restoreSession);
+restoreSession();
